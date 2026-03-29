@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="jeo.css">
+</head>
+<body>
+    <h1 class="title">Memory game</h1>
+    <div class="game" id="game"></div>
+    <script>
+        const images=[
+           "img1.jpeg",
+            "img2.jpeg",
+           "img3.jpeg",
+           "img4.jpeg",
+           "img5.jpeg",
+           "img6.jpeg" 
+        ];
+        let cards = [...images,...images];
+        cards.sort(() => 0.6-Math.random());
+        const game = document.getElementById("game");
+
+let first = null;
+let second = null;
+let lock = false;
+
+// create cards
+cards.forEach(symbol => {
+  const card = document.createElement("div");
+  card.classList.add("card");
+  card.dataset.symbol = symbol;
+
+  card.addEventListener("click", () => {
+    if (lock || card.classList.contains("flipped")) return;
+
+    card.innerHTML = `<img src="${symbol}">`;
+    card.classList.add("flipped");
+
+    if (!first) {
+      first = card;
+    } else {
+      second = card;
+      lock = true;
+
+      if (first.dataset.symbol === second.dataset.symbol) {
+        first = null;
+        second = null;
+        lock = false;
+      } else {
+        setTimeout(() => {
+          first.innerHTML = "";
+          second.innerHTML = "";
+          first.classList.remove("flipped");
+          second.classList.remove("flipped");
+          first = null;
+          second = null;
+          lock = false;
+        }, 1000);
+      }
+    }
+  });
+
+  game.appendChild(card);
+});
+    </script>
+</body>
+</html>
